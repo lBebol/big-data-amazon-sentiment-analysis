@@ -1,0 +1,567 @@
+{
+  "mode": "full",
+  "started_utc": "2026-12-24T22:28:09.161173+00:00",
+  "python": "3.11.6",
+  "root": "hdfs://namenode:9000/csci461-reviews/full",
+  "seed": 461,
+  "buckets": 65536,
+  "scale": [
+    {
+      "percent": 10,
+      "n": 360847,
+      "negative": 179922,
+      "positive": 180925,
+      "features_s": 6.672049205999883,
+      "nb_s": 1.088242048000211,
+      "lr_s": 3.510898501000156,
+      "iterations": 15
+    },
+    {
+      "percent": 40,
+      "n": 1437928,
+      "negative": 717618,
+      "positive": 720310,
+      "features_s": 16.366841172000022,
+      "nb_s": 0.7132851690003008,
+      "lr_s": 3.476543472999765,
+      "iterations": 15
+    },
+    {
+      "percent": 100,
+      "n": 3594302,
+      "negative": 1795804,
+      "positive": 1798498,
+      "features_s": 40.42748779800013,
+      "nb_s": 1.2931634919996213,
+      "lr_s": 5.737355977999869,
+      "iterations": 15
+    }
+  ],
+  "quality": {
+    "train": {
+      "raw": 3600000,
+      "missing_title": 77,
+      "missing_body": 0,
+      "missing_label": 0,
+      "invalid_label": 0,
+      "negative": 1800000,
+      "positive": 1800000,
+      "length_quantiles": [
+        207,
+        356,
+        566,
+        863,
+        957
+      ],
+      "max_length": 1010,
+      "schema": "struct<class_index:string,review_title:string,review_text:string>",
+      "upper_fence": 1104.5,
+      "histogram": [
+        [
+          0,
+          293
+        ],
+        [
+          50,
+          76390
+        ],
+        [
+          100,
+          406056
+        ],
+        [
+          150,
+          363616
+        ],
+        [
+          200,
+          330696
+        ],
+        [
+          250,
+          306928
+        ],
+        [
+          300,
+          281323
+        ],
+        [
+          350,
+          254531
+        ],
+        [
+          400,
+          230331
+        ],
+        [
+          450,
+          206685
+        ],
+        [
+          500,
+          186392
+        ],
+        [
+          550,
+          165369
+        ],
+        [
+          600,
+          147273
+        ],
+        [
+          650,
+          130049
+        ],
+        [
+          700,
+          115848
+        ],
+        [
+          750,
+          102862
+        ],
+        [
+          800,
+          91879
+        ],
+        [
+          850,
+          82808
+        ],
+        [
+          900,
+          74304
+        ],
+        [
+          950,
+          45777
+        ],
+        [
+          1000,
+          590
+        ]
+      ],
+      "long_reviews": 0,
+      "valid_nonempty": 3599987,
+      "distinct_bodies": 3594343,
+      "conflicting_bodies": 41,
+      "extra_copies": 5644,
+      "empty_after_cleaning": 13,
+      "kept": 3594302,
+      "kept_negative": 1795804,
+      "kept_positive": 1798498,
+      "excluded_overlap": 0
+    },
+    "test": {
+      "raw": 400000,
+      "missing_title": 10,
+      "missing_body": 0,
+      "missing_label": 0,
+      "invalid_label": 0,
+      "negative": 200000,
+      "positive": 200000,
+      "length_quantiles": [
+        207,
+        356,
+        565,
+        862,
+        956
+      ],
+      "max_length": 1009,
+      "schema": "struct<class_index:string,review_title:string,review_text:string>",
+      "upper_fence": 1102.0,
+      "histogram": [
+        [
+          0,
+          40
+        ],
+        [
+          50,
+          8399
+        ],
+        [
+          100,
+          44892
+        ],
+        [
+          150,
+          40639
+        ],
+        [
+          200,
+          36997
+        ],
+        [
+          250,
+          33964
+        ],
+        [
+          300,
+          31370
+        ],
+        [
+          350,
+          28464
+        ],
+        [
+          400,
+          25460
+        ],
+        [
+          450,
+          23168
+        ],
+        [
+          500,
+          20580
+        ],
+        [
+          550,
+          18319
+        ],
+        [
+          600,
+          16318
+        ],
+        [
+          650,
+          14268
+        ],
+        [
+          700,
+          12940
+        ],
+        [
+          750,
+          11362
+        ],
+        [
+          800,
+          10276
+        ],
+        [
+          850,
+          9095
+        ],
+        [
+          900,
+          8374
+        ],
+        [
+          950,
+          4993
+        ],
+        [
+          1000,
+          82
+        ]
+      ],
+      "long_reviews": 0,
+      "valid_nonempty": 400000,
+      "distinct_bodies": 399911,
+      "conflicting_bodies": 1,
+      "extra_copies": 89,
+      "empty_after_cleaning": 0,
+      "matched_before_filter": 1063,
+      "kept": 398847,
+      "kept_negative": 199165,
+      "kept_positive": 199682,
+      "excluded_overlap": 1063
+    }
+  },
+  "prepare_s": 55.98015764799993,
+  "partitions": [
+    48,
+    12
+  ],
+  "remaining_overlap": 0,
+  "word_sample_n": 180631,
+  "words": [
+    {
+      "label": 0.0,
+      "word": "not",
+      "count": 143006,
+      "rank": 1
+    },
+    {
+      "label": 0.0,
+      "word": "book",
+      "count": 47573,
+      "rank": 2
+    },
+    {
+      "label": 0.0,
+      "word": "one",
+      "count": 35562,
+      "rank": 3
+    },
+    {
+      "label": 0.0,
+      "word": "like",
+      "count": 27068,
+      "rank": 4
+    },
+    {
+      "label": 0.0,
+      "word": "no",
+      "count": 23225,
+      "rank": 5
+    },
+    {
+      "label": 0.0,
+      "word": "good",
+      "count": 21710,
+      "rank": 6
+    },
+    {
+      "label": 0.0,
+      "word": "get",
+      "count": 19870,
+      "rank": 7
+    },
+    {
+      "label": 0.0,
+      "word": "time",
+      "count": 18336,
+      "rank": 8
+    },
+    {
+      "label": 0.0,
+      "word": "movie",
+      "count": 16217,
+      "rank": 9
+    },
+    {
+      "label": 0.0,
+      "word": "even",
+      "count": 16190,
+      "rank": 10
+    },
+    {
+      "label": 0.0,
+      "word": "read",
+      "count": 15046,
+      "rank": 11
+    },
+    {
+      "label": 0.0,
+      "word": "buy",
+      "count": 14469,
+      "rank": 12
+    },
+    {
+      "label": 1.0,
+      "word": "not",
+      "count": 70077,
+      "rank": 1
+    },
+    {
+      "label": 1.0,
+      "word": "book",
+      "count": 51236,
+      "rank": 2
+    },
+    {
+      "label": 1.0,
+      "word": "great",
+      "count": 41961,
+      "rank": 3
+    },
+    {
+      "label": 1.0,
+      "word": "one",
+      "count": 33921,
+      "rank": 4
+    },
+    {
+      "label": 1.0,
+      "word": "good",
+      "count": 29895,
+      "rank": 5
+    },
+    {
+      "label": 1.0,
+      "word": "like",
+      "count": 24375,
+      "rank": 6
+    },
+    {
+      "label": 1.0,
+      "word": "read",
+      "count": 20205,
+      "rank": 7
+    },
+    {
+      "label": 1.0,
+      "word": "love",
+      "count": 17921,
+      "rank": 8
+    },
+    {
+      "label": 1.0,
+      "word": "well",
+      "count": 17604,
+      "rank": 9
+    },
+    {
+      "label": 1.0,
+      "word": "best",
+      "count": 16293,
+      "rank": 10
+    },
+    {
+      "label": 1.0,
+      "word": "time",
+      "count": 15728,
+      "rank": 11
+    },
+    {
+      "label": 1.0,
+      "word": "get",
+      "count": 14967,
+      "rank": 12
+    }
+  ],
+  "test_features_s": 3.4520874590002677,
+  "models": {
+    "majority": {
+      "train_s": 1.707848905999981,
+      "majority": 1,
+      "n": 398847,
+      "accuracy": 0.5006481182007135,
+      "matrix": [
+        [
+          0,
+          199165
+        ],
+        [
+          0,
+          199682
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 199165
+        },
+        "positive": {
+          "precision": 0.5006481182007135,
+          "recall": 1.0,
+          "f1": 0.6672425229186889,
+          "support": 199682
+        }
+      },
+      "precision": 0.25032405910035677,
+      "recall": 0.5,
+      "f1": 0.33362126145934445,
+      "predict_s": 0.15123383900026965,
+      "rows_s": 2637286.7516726125
+    },
+    "nb": {
+      "train_s": 1.2931634919996213,
+      "n": 398847,
+      "accuracy": 0.8272445323645408,
+      "matrix": [
+        [
+          166804,
+          32361
+        ],
+        [
+          36542,
+          163140
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.8202964405496052,
+          "recall": 0.8375166319383426,
+          "f1": 0.8288171006506655,
+          "support": 199165
+        },
+        "positive": {
+          "precision": 0.8344714349287216,
+          "recall": 0.8169990284552439,
+          "f1": 0.8256428034606752,
+          "support": 199682
+        }
+      },
+      "precision": 0.8273839377391634,
+      "recall": 0.8272578301967932,
+      "f1": 0.8272299520556703,
+      "predict_s": 0.5078098109997882,
+      "rows_s": 785425.943651503
+    },
+    "lr": {
+      "train_s": 5.737355977999869,
+      "n": 398847,
+      "accuracy": 0.9007739810002332,
+      "matrix": [
+        [
+          178159,
+          21006
+        ],
+        [
+          18570,
+          181112
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.9056061892247711,
+          "recall": 0.8945296613360781,
+          "f1": 0.9000338474440127,
+          "support": 199165
+        },
+        "positive": {
+          "precision": 0.896070612216626,
+          "recall": 0.9070021333920935,
+          "f1": 0.9015032354405177,
+          "support": 199682
+        }
+      },
+      "precision": 0.9008384007206985,
+      "recall": 0.9007658973640857,
+      "f1": 0.9007685414422653,
+      "predict_s": 0.2524818199999572,
+      "rows_s": 1579705.8180270863
+    }
+  },
+  "demo": [
+    {
+      "review": "Excellent quality and easy to use. I love this product!",
+      "sentiment": "positive",
+      "positive_score": 0.8580380070028841
+    },
+    {
+      "review": "Stopped working after one day. Terrible waste of money.",
+      "sentiment": "negative",
+      "positive_score": 0.09120625499265522
+    },
+    {
+      "review": "The price was great but the battery did not last.",
+      "sentiment": "positive",
+      "positive_score": 0.6506308007772506
+    }
+  ],
+  "cluster": {
+    "master": "spark://reviews-master:7077",
+    "version": "3.5.0",
+    "application": "app-20261224222808-0005",
+    "executors": [
+      {
+        "id": "1",
+        "cores": 5,
+        "completed": 2238
+      },
+      {
+        "id": "0",
+        "cores": 5,
+        "completed": 2331
+      }
+    ]
+  },
+  "wall_s": 160.31120491799993
+}

@@ -29,7 +29,8 @@ def save(fig, name):
 def table(name, records):
     (BASE/"tables").mkdir(exist_ok=True)
     with (BASE/"tables"/f"{name}.csv").open("w", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=records[0].keys())
+        fields = list(dict.fromkeys(key for row in records for key in row))
+        writer = csv.DictWriter(file, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
 
@@ -85,6 +86,8 @@ def main():
         rows = [w for w in d["words"] if w["label"]==i][::-1]
         ax.barh([r["word"] for r in rows], [r["count"] for r in rows], color=[ORANGE,TEAL][i])
         ax.set(title=["Negative", "Positive"][i], xlabel="Token occurrences")
+        ax.set_xlim(0, max(w["count"] for w in d["words"])*1.06)
+        ax.set_xticks([0,50000,100000,150000])
         ax.xaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
     save(fig,"words")
     fig, axes = plt.subplots(1,2,figsize=(9,3.6),gridspec_kw={"width_ratios":[1,1.65]})
