@@ -1,6 +1,7 @@
 """Stream verified local input into a dedicated HDFS directory, without staging in Docker."""
 import argparse
 import hashlib
+import os
 import subprocess
 from download_data import DATA, EXPECTED
 
@@ -9,7 +10,7 @@ BASE = "/csci461-reviews"
 
 def dfs(*args, **kwargs):
     options = ["-i"] if "stdin" in kwargs else []
-    return subprocess.run(["docker", "exec", *options, "namenode", "hdfs", "dfs",
+    return subprocess.run(["docker", "exec", *options, os.getenv("NAMENODE_CONTAINER", "namenode"), "hdfs", "dfs",
                            "-Ddfs.replication=1", *args], **kwargs)
 
 

@@ -1,0 +1,21 @@
+# Optional isolated HDFS for a new computer without the course stack.
+name: reviews-storage
+services:
+  namenode:
+    image: bde2020/hadoop-namenode@sha256:51ad9293ec52083c5003ef0aaab00c3dd7d6335ddf495cc1257f97a272cab4c0
+    container_name: reviews-namenode
+    environment:
+      CLUSTER_NAME: reviews
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+      HDFS_CONF_dfs_replication: "1"
+    volumes: ["name:/hadoop/dfs/name"]
+  datanode:
+    image: bde2020/hadoop-datanode@sha256:ddf6e9ad55af4f73d2ccb6da31d9e3331ffb94d5f046126db4f40aa348d484bf
+    environment:
+      SERVICE_PRECONDITION: namenode:9870
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+      HDFS_CONF_dfs_replication: "1"
+    volumes: ["blocks:/hadoop/dfs/data"]
+volumes:
+  name:
+  blocks:
