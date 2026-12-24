@@ -1,0 +1,538 @@
+{
+  "mode": "smoke",
+  "started_utc": "2026-12-24T22:23:43.577352+00:00",
+  "python": "3.11.6",
+  "root": "hdfs://namenode:9000/csci461-reviews/smoke",
+  "seed": 461,
+  "buckets": 65536,
+  "scale": [
+    {
+      "percent": 100,
+      "n": 9997,
+      "negative": 5095,
+      "positive": 4902,
+      "features_s": 2.0650013919998855,
+      "nb_s": 0.6747487739999087,
+      "lr_s": 2.2154100650000146,
+      "iterations": 15
+    }
+  ],
+  "quality": {
+    "train": {
+      "raw": 10000,
+      "missing_title": 0,
+      "missing_body": 0,
+      "missing_label": 0,
+      "invalid_label": 0,
+      "negative": 5097,
+      "positive": 4903,
+      "length_quantiles": [
+        214,
+        363,
+        575,
+        872,
+        965
+      ],
+      "max_length": 1002,
+      "schema": "struct<class_index:string,review_title:string,review_text:string>",
+      "upper_fence": 1116.5,
+      "histogram": [
+        [
+          50,
+          179
+        ],
+        [
+          100,
+          1080
+        ],
+        [
+          150,
+          993
+        ],
+        [
+          200,
+          897
+        ],
+        [
+          250,
+          864
+        ],
+        [
+          300,
+          802
+        ],
+        [
+          350,
+          712
+        ],
+        [
+          400,
+          606
+        ],
+        [
+          450,
+          577
+        ],
+        [
+          500,
+          553
+        ],
+        [
+          550,
+          467
+        ],
+        [
+          600,
+          426
+        ],
+        [
+          650,
+          353
+        ],
+        [
+          700,
+          315
+        ],
+        [
+          750,
+          316
+        ],
+        [
+          800,
+          248
+        ],
+        [
+          850,
+          237
+        ],
+        [
+          900,
+          203
+        ],
+        [
+          950,
+          170
+        ],
+        [
+          1000,
+          2
+        ]
+      ],
+      "long_reviews": 0,
+      "valid_nonempty": 10000,
+      "distinct_bodies": 9997,
+      "conflicting_bodies": 0,
+      "extra_copies": 3,
+      "empty_after_cleaning": 0,
+      "kept": 9997,
+      "kept_negative": 5095,
+      "kept_positive": 4902,
+      "excluded_overlap": 0
+    },
+    "test": {
+      "raw": 2000,
+      "missing_title": 0,
+      "missing_body": 0,
+      "missing_label": 0,
+      "invalid_label": 0,
+      "negative": 954,
+      "positive": 1046,
+      "length_quantiles": [
+        213,
+        359,
+        569,
+        890,
+        962
+      ],
+      "max_length": 1002,
+      "schema": "struct<class_index:string,review_title:string,review_text:string>",
+      "upper_fence": 1103.0,
+      "histogram": [
+        [
+          50,
+          37
+        ],
+        [
+          100,
+          222
+        ],
+        [
+          150,
+          194
+        ],
+        [
+          200,
+          184
+        ],
+        [
+          250,
+          183
+        ],
+        [
+          300,
+          148
+        ],
+        [
+          350,
+          160
+        ],
+        [
+          400,
+          132
+        ],
+        [
+          450,
+          111
+        ],
+        [
+          500,
+          103
+        ],
+        [
+          550,
+          85
+        ],
+        [
+          600,
+          76
+        ],
+        [
+          650,
+          72
+        ],
+        [
+          700,
+          57
+        ],
+        [
+          750,
+          47
+        ],
+        [
+          800,
+          47
+        ],
+        [
+          850,
+          58
+        ],
+        [
+          900,
+          53
+        ],
+        [
+          950,
+          30
+        ],
+        [
+          1000,
+          1
+        ]
+      ],
+      "long_reviews": 0,
+      "valid_nonempty": 2000,
+      "distinct_bodies": 2000,
+      "conflicting_bodies": 0,
+      "extra_copies": 0,
+      "empty_after_cleaning": 0,
+      "kept": 1998,
+      "kept_negative": 952,
+      "kept_positive": 1046,
+      "excluded_overlap": 2
+    }
+  },
+  "prepare_s": 14.095350715999757,
+  "partitions": [
+    10,
+    6
+  ],
+  "remaining_overlap": 0,
+  "word_sample_n": 9997,
+  "words": [
+    {
+      "label": 0.0,
+      "word": "not",
+      "count": 7993,
+      "rank": 1
+    },
+    {
+      "label": 0.0,
+      "word": "book",
+      "count": 3277,
+      "rank": 2
+    },
+    {
+      "label": 0.0,
+      "word": "one",
+      "count": 2100,
+      "rank": 3
+    },
+    {
+      "label": 0.0,
+      "word": "like",
+      "count": 1569,
+      "rank": 4
+    },
+    {
+      "label": 0.0,
+      "word": "movie",
+      "count": 1519,
+      "rank": 5
+    },
+    {
+      "label": 0.0,
+      "word": "no",
+      "count": 1258,
+      "rank": 6
+    },
+    {
+      "label": 0.0,
+      "word": "read",
+      "count": 1222,
+      "rank": 7
+    },
+    {
+      "label": 0.0,
+      "word": "good",
+      "count": 1160,
+      "rank": 8
+    },
+    {
+      "label": 0.0,
+      "word": "get",
+      "count": 1149,
+      "rank": 9
+    },
+    {
+      "label": 0.0,
+      "word": "time",
+      "count": 1070,
+      "rank": 10
+    },
+    {
+      "label": 0.0,
+      "word": "even",
+      "count": 910,
+      "rank": 11
+    },
+    {
+      "label": 0.0,
+      "word": "buy",
+      "count": 835,
+      "rank": 12
+    },
+    {
+      "label": 1.0,
+      "word": "not",
+      "count": 3795,
+      "rank": 1
+    },
+    {
+      "label": 1.0,
+      "word": "book",
+      "count": 3389,
+      "rank": 2
+    },
+    {
+      "label": 1.0,
+      "word": "great",
+      "count": 2135,
+      "rank": 3
+    },
+    {
+      "label": 1.0,
+      "word": "one",
+      "count": 1916,
+      "rank": 4
+    },
+    {
+      "label": 1.0,
+      "word": "good",
+      "count": 1667,
+      "rank": 5
+    },
+    {
+      "label": 1.0,
+      "word": "read",
+      "count": 1604,
+      "rank": 6
+    },
+    {
+      "label": 1.0,
+      "word": "like",
+      "count": 1290,
+      "rank": 7
+    },
+    {
+      "label": 1.0,
+      "word": "movie",
+      "count": 1117,
+      "rank": 8
+    },
+    {
+      "label": 1.0,
+      "word": "well",
+      "count": 943,
+      "rank": 9
+    },
+    {
+      "label": 1.0,
+      "word": "time",
+      "count": 924,
+      "rank": 10
+    },
+    {
+      "label": 1.0,
+      "word": "love",
+      "count": 911,
+      "rank": 11
+    },
+    {
+      "label": 1.0,
+      "word": "really",
+      "count": 832,
+      "rank": 12
+    }
+  ],
+  "test_features_s": 0.20767131000002337,
+  "models": {
+    "majority": {
+      "train_s": 0.3580872359998466,
+      "majority": 0,
+      "n": 1998,
+      "accuracy": 0.47647647647647645,
+      "matrix": [
+        [
+          952,
+          0
+        ],
+        [
+          1046,
+          0
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.47647647647647645,
+          "recall": 1.0,
+          "f1": 0.6454237288135594,
+          "support": 952
+        },
+        "positive": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 1046
+        }
+      },
+      "precision": 0.23823823823823823,
+      "recall": 0.5,
+      "f1": 0.3227118644067797,
+      "predict_s": 0.11869956700002149,
+      "rows_s": 16832.41186549264
+    },
+    "nb": {
+      "train_s": 0.6747487739999087,
+      "n": 1998,
+      "accuracy": 0.7702702702702703,
+      "matrix": [
+        [
+          758,
+          194
+        ],
+        [
+          265,
+          781
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.7409579667644184,
+          "recall": 0.7962184873949579,
+          "f1": 0.7675949367088606,
+          "support": 952
+        },
+        "positive": {
+          "precision": 0.801025641025641,
+          "recall": 0.7466539196940727,
+          "f1": 0.7728847105393369,
+          "support": 1046
+        }
+      },
+      "precision": 0.7709918038950296,
+      "recall": 0.7714362035445153,
+      "f1": 0.7702398236240988,
+      "predict_s": 0.22692011200024353,
+      "rows_s": 8804.860804924403
+    },
+    "lr": {
+      "train_s": 2.2154100650000146,
+      "n": 1998,
+      "accuracy": 0.8283283283283284,
+      "matrix": [
+        [
+          765,
+          187
+        ],
+        [
+          156,
+          890
+        ]
+      ],
+      "per_class": {
+        "negative": {
+          "precision": 0.8306188925081434,
+          "recall": 0.8035714285714286,
+          "f1": 0.8168713294180459,
+          "support": 952
+        },
+        "positive": {
+          "precision": 0.8263695450324977,
+          "recall": 0.8508604206500956,
+          "f1": 0.83843617522374,
+          "support": 1046
+        }
+      },
+      "precision": 0.8284942187703206,
+      "recall": 0.8272159246107621,
+      "f1": 0.8276537523208929,
+      "predict_s": 0.21496604100002514,
+      "rows_s": 9294.491309907718
+    }
+  },
+  "demo": [
+    {
+      "review": "Excellent quality and easy to use. I love this product!",
+      "sentiment": "positive",
+      "positive_score": 0.8270104987260516
+    },
+    {
+      "review": "Stopped working after one day. Terrible waste of money.",
+      "sentiment": "negative",
+      "positive_score": 0.11722682764207992
+    },
+    {
+      "review": "The price was great but the battery did not last.",
+      "sentiment": "positive",
+      "positive_score": 0.6693774701814075
+    }
+  ],
+  "cluster": {
+    "master": "spark://reviews-master:7077",
+    "version": "3.5.0",
+    "application": "app-20261224222343-0001",
+    "executors": [
+      {
+        "id": "1",
+        "cores": 5,
+        "completed": 306
+      },
+      {
+        "id": "0",
+        "cores": 5,
+        "completed": 218
+      }
+    ]
+  },
+  "wall_s": 32.73279548499977
+}
