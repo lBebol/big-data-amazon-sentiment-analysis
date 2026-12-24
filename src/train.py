@@ -86,7 +86,8 @@ def run(spark, mode):
     test = prepare(spark, root, "test", report["quality"], train.select("key"))
     report["prepare_s"] = perf_counter()-t
     report["partitions"] = [df.rdd.getNumPartitions() for df in [train, test]]
-    if train.join(test, "key").limit(1).count():
+    save(report)
+    if train.join(test, "key").count():
         raise ValueError("Train/test leakage")
     report["remaining_overlap"] = 0
     sample = fraction(train, 5) if mode == "full" else train

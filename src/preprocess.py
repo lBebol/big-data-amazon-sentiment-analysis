@@ -91,6 +91,12 @@ def prepare(spark, root, split, stats, train_keys=None):
     info["empty_after_cleaning"] = info["raw"] - info["invalid_label"] - info["valid_nonempty"]
     clean = grouped.where("label = upper").select("key", "label", "text")
     if train_keys is not None:
+        # Materialize the grouped split before the cross-split join. Independently
+        # measure overlap so the saved row count can be reconciled below.
+        stage = f"{root}/audit/test_candidates"
+        clean.write.mode("overwrite").parquet(stage)
+        clean = spark.read.parquet(stage)
+        info["matched_before_filter"] = clean.join(train_keys, "key", "inner").count()
         clean = clean.join(train_keys, "key", "left_anti")
     dest = f"{root}/clean/{split}"
     clean.repartition(48 if split == "train" else 12).write.mode("overwrite").parquet(dest)
@@ -99,6 +105,8 @@ def prepare(spark, root, split, stats, train_keys=None):
     counts = {int(r.label): r["count"] for r in saved.groupBy("label").count().collect()}
     info.update(kept=sum(counts.values()), kept_negative=counts[0], kept_positive=counts[1])
     info["excluded_overlap"] = info["distinct_bodies"] - info["conflicting_bodies"] - info["kept"]
+    if info["excluded_overlap"] != info.get("matched_before_filter", 0):
+        raise RuntimeError(f"Unreconciled overlap count: {info}")
     print(split, "retained", info["kept"], flush=True)
     return saved
 
