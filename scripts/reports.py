@@ -15,8 +15,10 @@ h1 { border-top:5pt solid #007d73; padding-top:15pt; font-size:23pt; line-height
 h2 { font-size:15pt; color:#006d65; margin:16pt 0 6pt; }
 h3 { font-size:12pt; color:#153653; }
 h1,h2,h3 { break-after:avoid; }
+h2:has(+ table) { break-after:avoid; }
 img { display:block; width:96%; margin:6pt auto; break-inside:avoid; }
 p,li { orphans:3; widows:3; margin:5pt 0 8pt 0; }
+table:first-of-type { break-inside:avoid; }
 table { width:100%; border-collapse:collapse; font-size:9.5pt; margin:10pt 0; }
 th { text-align:left; color:white; background:#153653; }
 td, th { padding:5pt 6pt; vertical-align:top; border-bottom:1px solid #d6e3e6; }

@@ -1,7 +1,15 @@
 # Phase 2 • Planning, architecture and data lifecycle
 
 **Scalable Sentiment Analysis of Amazon Product Reviews Using Hadoop and Apache Spark**<br>
-CSCI461 — Introduction to Big Data | Fall 2026 | [University and group details pending]
+**Nile University · Faculty of Computer Science**<br>
+CSCI461 — Introduction to Big Data · Fall 2026<br>
+**Professor:** Dr. Ebrahim Zaghloul AbdAlbaky &nbsp; · &nbsp; **Teaching assistant:** Sama Ayman Zaky
+
+| Student | ID | Student | ID |
+|---|---|---|---|
+| Abdelrahman Zaky | 231000102 | Zeyad Ahmed | 231000010 |
+| Steven Wilson | 231001331 | Abdulsalam Emad | 222000008 |
+| Mohamed Abdellatif | 231000119 | Kareem Gamal | 241000245 |
 
 ## 1. Proposed recovery plan
 
@@ -15,15 +23,16 @@ All three phases were pending at the start. The following allocations describe a
 
 | Proposed lead | Responsibility | Handoff |
 |---|---|---|
-| A • [name / ID] | Planning, sources, scope, ethics and paper editing | Source list, milestones and risk review |
-| B • [name / ID] | Download validation, Docker, HDFS and Spark access | Verified files and executor evidence |
-| C • [name / ID] | Cleaning, duplicate rules, EDA and diagrams | Audited Parquet splits and figures |
-| D • [name / ID] | Models, timing, evaluation and reusable prediction | Metrics, saved pipelines and CLI |
-| All, or extra members | Documentation, peer rerun, accessibility and discussion | Reviewed release and demonstration |
+| Abdelrahman Zaky | Project planning and research | Objectives, sources and risk register |
+| Steven Wilson | Acquisition and Hadoop infrastructure | Verified files and HDFS checks |
+| Mohamed Abdellatif | Preprocessing and data quality | Clean splits and overlap audit |
+| Zeyad Ahmed | Exploration and visualization | Review profiles, figures and diagrams |
+| Abdulsalam Emad | Machine learning and evaluation | Model comparison and scalability results |
+| Kareem Gamal | Reproducibility and community documentation | Prediction demo, README and rerun guide |
 
-This is an editable proposal. Actual names and contributions must be confirmed by the group. Keep student IDs out of public materials.
+These assignments are proposed for group review. They do not document work already completed. All six members should review the paper, notebook and demonstration together.
 
-The host has an AMD Ryzen AI 7 350 (8 cores, 16 threads), 30 GiB RAM and about 778 GiB free at inspection. Two workers each advertise five cores and 6 GiB. Each executor requests 5 GiB; the driver requests 4 GiB. This leaves capacity for Hadoop, Python, the operating system and JVM overhead. Plan for 20 GiB of temporary disk space or more. Existing equipment, open-source tools and a private GitHub repository give an estimated **0 EGP incremental software and cloud budget**. Electricity, connectivity and student time are unpriced. No paid hosting is planned.
+The host has an AMD Ryzen AI 7 350 (8 cores, 16 threads), 30 GiB RAM and about 778 GiB free at inspection. Two workers each advertise five cores and 6 GiB. Each executor requests 5 GiB; the driver requests 4 GiB. This leaves capacity for Hadoop, Python, the operating system and JVM overhead. Plan for 20 GiB of temporary disk space or more. Existing equipment, open-source tools and a GitHub repository give an estimated **0 EGP incremental software and cloud budget**. Electricity, connectivity and student time are unpriced. No paid hosting is planned.
 
 ## 3. System design
 

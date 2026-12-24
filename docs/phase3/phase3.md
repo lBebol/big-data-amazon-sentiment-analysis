@@ -1,7 +1,15 @@
 # Phase 3 • Implementation and evaluation
 
 **Scalable Sentiment Analysis of Amazon Product Reviews Using Hadoop and Apache Spark**<br>
-CSCI461 — Introduction to Big Data | Fall 2026 | [University and group details pending]
+**Nile University · Faculty of Computer Science**<br>
+CSCI461 — Introduction to Big Data · Fall 2026<br>
+**Professor:** Dr. Ebrahim Zaghloul AbdAlbaky &nbsp; · &nbsp; **Teaching assistant:** Sama Ayman Zaky
+
+| Student | ID | Student | ID |
+|---|---|---|---|
+| Abdelrahman Zaky | 231000102 | Zeyad Ahmed | 231000010 |
+| Steven Wilson | 231001331 | Abdulsalam Emad | 222000008 |
+| Mohamed Abdellatif | 231000119 | Kareem Gamal | 241000245 |
 
 ## 1. Experimental setup
 

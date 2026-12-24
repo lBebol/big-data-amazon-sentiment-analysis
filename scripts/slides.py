@@ -73,11 +73,17 @@ def footer(s):
 
 slide=p.slides.add_slide(p.slide_layouts[6])
 bar(0,0,13.333,7.5,navy)
-bar(.7,1.35,1.2,.08,"54D6BE")
-text(.7,.65,11,.5,"CSCI461    /    INTRODUCTION TO BIG DATA    /    FALL 2026",15,"8AE5D0",True)
-text(.7,1.8,12,3.6,"Scalable Sentiment Analysis of\nAmazon Product Reviews Using\nHadoop and Apache Spark",42,white,True)
-text(.7,5.42,11.4,.65,"Can a simple classifier help staff find negative reviews?",24,"8AE5D0")
-text(.7,6.68,11,.4,"[Group members]     •     [University]",15,white)
+text(.7,.44,12,.4,"NILE UNIVERSITY     /     FACULTY OF COMPUTER SCIENCE",15,"8AE5D0",True)
+text(.7,.95,12,.4,"CSCI461   •   Introduction to Big Data   /   Fall 2026",15,white)
+text(.7,1.56,12.2,2.7,"Scalable Sentiment Analysis of\nAmazon Product Reviews Using\nHadoop and Apache Spark",38,white,True)
+bar(.7,4.27,11.9,.03,"54D6BE")
+team = [('Abdelrahman Zaky', '231000102'), ('Steven Wilson', '231001331'), ('Mohamed Abdellatif', '231000119'), ('Zeyad Ahmed', '231000010'), ('Abdulsalam Emad', '222000008'), ('Kareem Gamal', '241000245')]
+for i,(name,student_id) in enumerate(team):
+    x,y=.72+6.05*(i//3),4.56+.51*(i%3)
+    text(x,y,3.58,.43,name,17,white,True)
+    text(x+3.65,y,2.05,.43,student_id,16,"8AE5D0")
+text(.72,6.63,6.4,.5,"Professor: Dr. Ebrahim Zaghloul AbdAlbaky",15,white)
+text(6.77,6.63,5.9,.5,"Teaching assistant: Sama Ayman Zaky",15,white)
 
 new("Question and data","What does the benchmark measure?")
 image("results/figures/classes")

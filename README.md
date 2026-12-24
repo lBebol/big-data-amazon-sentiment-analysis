@@ -1,8 +1,23 @@
 # Scalable Sentiment Analysis of Amazon Product Reviews Using Hadoop and Apache Spark
 
-CSCI461 — Introduction to Big Data · Fall 2026 · Course project
+**Nile University · Faculty of Computer Science**<br>
+CSCI461 — Introduction to Big Data · Fall 2026
 
 This repository tests how well two Spark MLlib models can flag negative Amazon reviews and measures the cost of training them at three data sizes. It includes a reusable pipeline, an [executed notebook](notebooks/amazon_sentiment_analysis.ipynb), [paper](paper/main.pdf), [three reports](docs/) and [rubric audit](docs/checklist.md). For a submission archive, extract `project.zip` first and use its root for all commands.
+
+## Project team
+
+**Professor:** Dr. Ebrahim Zaghloul AbdAlbaky<br>
+**Teaching assistant:** Sama Ayman Zaky
+
+| Student | Student ID |
+|---|---|
+| Abdelrahman Zaky | 231000102 |
+| Steven Wilson | 231001331 |
+| Mohamed Abdellatif | 231000119 |
+| Zeyad Ahmed | 231000010 |
+| Abdulsalam Emad | 222000008 |
+| Kareem Gamal | 241000245 |
 
 ## Measured results
 

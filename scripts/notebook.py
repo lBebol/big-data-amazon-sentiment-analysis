@@ -16,7 +16,15 @@ def code(text):
 
 md("""
 # Scalable Sentiment Analysis of Amazon Product Reviews Using Hadoop and Apache Spark
-**CSCI461 · Fall 2026 · Group details pending**
+**Nile University · Faculty of Computer Science**<br>
+CSCI461 — Introduction to Big Data · Fall 2026<br>
+**Professor:** Dr. Ebrahim Zaghloul AbdAlbaky &nbsp; · &nbsp; **Teaching assistant:** Sama Ayman Zaky
+
+| Student | ID | Student | ID |
+|---|---|---|---|
+| Abdelrahman Zaky | 231000102 | Zeyad Ahmed | 231000010 |
+| Steven Wilson | 231001331 | Abdulsalam Emad | 222000008 |
+| Mohamed Abdellatif | 231000119 | Kareem Gamal | 241000245 |
 
 ## 1. Introduction
 How can a small retailer find negative feedback in a large review archive? This notebook follows a review from HDFS to a predicted label. It reads the project outputs and independently scores the held-out records using the saved pipelines.

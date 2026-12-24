@@ -31,8 +31,8 @@ The following maps evidence to the 25 available marks. The instructor determines
 ## Group actions required before submission
 
 1. Confirm course AI-use, collaboration, attribution and late-submission rules. Review the AI-assisted work and revise it where required. Ask the instructor if the rules are unclear.
-2. Replace all group, author, institution and contact placeholders in the private copies. Add student IDs only where required. Confirm the final group size and actual contributions; proposed roles are editable planning material.
+2. Verify all six student names and IDs, faculty and teaching staff. Confirm actual contributions separately from the proposed roles. Add a contact email only if required by the course.
 3. Confirm the group can explain the data exclusions, training-only IDF, classifications and timing conventions. Run the demonstration and review the outputs.
-4. Import the Overleaf ZIP, select XeLaTeX and `main.tex`, edit `authors.tex`, recompile and check citations and figures. The paper README explains the course formatting choices.
-5. Refresh PDFs and archives after edits. Check that public or shared versions contain no private information or raw reviews. Authorize instructor repository access if required.
+4. Import the Overleaf ZIP, select XeLaTeX and `main.tex`, review `authors.tex`, recompile and check citations and figures. The paper README explains the course formatting choices.
+5. Refresh PDFs and archives after edits. The public project lists all six names and student IDs. Confirm that course privacy requirements are met and keep personal emails, credentials and raw reviews out of Git.
 6. Verify each phase's upload location and deadline. Upload the approved files, confirm receipt and preserve the submission confirmation. No course submission has been made by the assistant.
