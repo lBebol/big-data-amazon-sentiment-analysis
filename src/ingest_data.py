@@ -8,7 +8,8 @@ BASE = "/csci461-reviews"
 
 
 def dfs(*args, **kwargs):
-    return subprocess.run(["docker", "exec", "-i", "namenode", "hdfs", "dfs",
+    options = ["-i"] if "stdin" in kwargs else []
+    return subprocess.run(["docker", "exec", *options, "namenode", "hdfs", "dfs",
                            "-Ddfs.replication=1", *args], **kwargs)
 
 
