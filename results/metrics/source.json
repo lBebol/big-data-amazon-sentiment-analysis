@@ -1,0 +1,12 @@
+{
+  "train": {
+    "bytes": 1569840766,
+    "sha256": "4d278ac6749a1dc3a2d4210196aae1f37aa23ef2e037ffd56f4394ab8bc5c62c",
+    "source": "https://www.kaggle.com/api/v1/datasets/download/yacharki/amazon-reviews-for-sa-binary-negative-positive-csv"
+  },
+  "test": {
+    "bytes": 174340375,
+    "sha256": "3bca6d5552399022d47593f1c30920fa2d1413db008777f54d43da3e965a26d4",
+    "source": "https://www.kaggle.com/api/v1/datasets/download/yacharki/amazon-reviews-for-sa-binary-negative-positive-csv"
+  }
+}

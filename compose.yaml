@@ -5,16 +5,21 @@ x-node: &node
   networks: [course]
   init: true
   environment:
-    SPARK_LOCAL_IP_UNUSED: ""
+    PYTHONPATH: /usr/local/spark/python:/usr/local/spark/python/lib/py4j-0.10.9.7-src.zip:/project/src
+    PYSPARK_SUBMIT_ARGS: "--driver-memory 4g pyspark-shell"
     OPENBLAS_NUM_THREADS: "1"
     OMP_NUM_THREADS: "1"
     PYSPARK_PYTHON: /opt/conda/bin/python
 services:
   reviews-master:
     <<: *node
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/json/"]
     command: ["/usr/local/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "reviews-master", "--port", "7077"]
   reviews-worker:
     <<: *node
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8081/json/"]
     depends_on: [reviews-master]
     command: ["/usr/local/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "--cores", "5", "--memory", "6g", "--work-dir", "/tmp/reviews", "spark://reviews-master:7077"]
   reviews-driver:
