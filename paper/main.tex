@@ -1,0 +1,155 @@
+\documentclass[conference,onecolumn,11pt]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,
+ ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]
+\usepackage[margin=1in,footskip=0.45in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{etoolbox}
+\graphicspath{{figures/}}
+\pagestyle{plain}
+\doublespacing
+\AtBeginEnvironment{thebibliography}{\doublespacing}
+\AtBeginEnvironment{figure}{\doublespacing}
+\AtBeginEnvironment{table}{\doublespacing}
+\renewcommand{\IEEEbibitemsep}{2pt}
+\newcommand{\plotfig}[4]{\begin{figure}[!htbp]\centering
+ \includegraphics[width=#1\linewidth]{#2.pdf}
+ \caption{#3}\label{#4}\end{figure}}
+\title{\LARGE Scalable Sentiment Analysis of Amazon Product Reviews\\Using Hadoop and Apache Spark}
+\input{authors}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+Small retailers may receive more comments than their staff can review promptly. We examined whether two relatively simple classifiers could help prioritize negative reviews and measured the cost of processing larger training sets. We loaded four million labeled Amazon reviews into the Hadoop Distributed File System and used Apache Spark to profile and clean the original training and test splits. We removed conflicting labels within repeated bodies and excluded 1,063 test reviews whose normalized bodies appeared in training. The final experiment used 3,594,302 training reviews and 398,847 test reviews. We fitted inverse document frequencies on the training data and compared a majority rule, Multinomial Naive Bayes and Logistic Regression. Accuracy was 50.06\%, 82.72\% and 90.08\%, respectively. Logistic Regression achieved a macro F1 of 0.9008, but still missed 21,006 negative reviews. On two Spark workers sharing one computer, preparing the full training features took 40.43 seconds, compared with 5.74 seconds to fit Logistic Regression on cached vectors. These results support testing the method as a review-prioritization aid. The balanced historical benchmark and single-host timing experiment limit conclusions about current customer populations and larger clusters.
+\end{abstract}
+\begin{IEEEkeywords}
+sentiment analysis, Hadoop, Apache Spark, text classification, TF--IDF, data quality
+\end{IEEEkeywords}
+
+\section{Introduction}
+When many reviews arrive at once, reading only the newest comments can leave earlier complaints unattended. One possible response is to flag comments that appear negative for a person to inspect. The cost of a missed complaint matters alongside the time saved. A star rating is a convenient label for studying this problem, although a customer can praise one part of an order while criticizing another \cite{pang2008}.
+
+We ask two questions. How well can a sparse text classifier identify sentiment compared with predicting the most frequent label? Which stages take the most time as the training set grows? The Amazon polarity benchmark provides a fixed split of 3.6 million training and 400,000 test reviews \cite{zhang2015,kaggle}. Our pipeline uses HDFS for shared storage, Spark for quality checks and feature preparation, and MLlib for model fitting. The labels are used for supervision and evaluation only.
+
+The project targets were to account for all input rows, eliminate matching normalized bodies across retained splits, reach 80\% accuracy and 0.80 macro F1 with at least one model, and measure three training sizes by the course deadline. These were working criteria, not preregistered hypotheses. Our contribution is a reproducible audit of exclusions, classification errors and costs for this particular teaching environment.
+
+\section{Related Work}
+Pang, Lee and Vaithyanathan compared machine learning methods for sentiment classification on movie reviews \cite{pang2002}. Their setting helps motivate a comparison of simple classifiers, but product reviews cover many types of purchases. McAuley and Leskovec examined how review text relates to different dimensions of ratings \cite{mcauley}. Zhang, Zhao and LeCun constructed large text benchmarks including Amazon polarity \cite{zhang2015}. We use the binary task to study preprocessing and computation rather than to compare neural architectures.
+
+HDFS separates file metadata from block storage \cite{hdfs}. Spark supports parallel transformations and reuse of intermediate results \cite{spark}. MLlib integrates learning algorithms with Spark's data processing framework \cite{mllib}. Here this integration allows two classifiers to use the same cached feature vectors and lets us reload preprocessing with a fitted classifier.
+
+\section{Methodology}
+\subsection{Plan and resources}
+The proposed recovery plan for December 25, 2026 reserved early work for ingestion and a smoke test, followed by quality checks, modeling and report verification. Proposed leads covered research, infrastructure, preprocessing and modeling, with joint review of documentation. The target hand-in was 22:00 Cairo time, ahead of 23:50. These allocations describe planning, not individual contribution records. We reused local hardware and allocated no additional funds for software or cloud services. Source changes, memory pressure and leakage were addressed through pinned checksums, disk-backed intermediates and a blocking overlap test.
+
+The host had an AMD Ryzen AI 7 350 with eight physical cores, 16 logical CPUs and 30 GiB RAM. Docker Compose ran a Spark 3.5.0 standalone master, a Python 3.11.6 driver with a 4 GiB heap request and two workers. Each executor used five cores and a 5 GiB heap. Both completed tasks. Hadoop 3.2.1 provided one NameNode and one DataNode, so the project used replication one. The arrangement in Fig.~\ref{fig:arch} exercises Spark task distribution on one physical host without independent failure domains.
+
+\plotfig{.86}{architecture}{Project deployment. Both worker containers share the host's CPU, memory and disk.}{fig:arch}
+
+\subsection{Source and data lifecycle}
+We obtained the CSV archive from the course-listed Kaggle release \cite{kaggle}. The 1,569,840,766-byte training file and 174,340,375-byte test file matched the SHA-256 checksums of the pinned mirror \cite{mirror}. Kaggle lists PDDL while the mirror lists Apache 2.0. We distribute acquisition instructions and aggregate results, keeping the review text outside the repository.
+
+Each CSV has a class index, title and body. Source classes 1 and 2 represent ratings of one or two stars and four or five stars, respectively. We mapped them to 0 and 1. The benchmark excludes three-star reviews. Each original split contained equal numbers of both classes. Figure~\ref{fig:life} summarizes the processing order.
+
+\plotfig{.86}{lifecycle}{Lifecycle of the two source splits. The full experiment evaluates only the largest fit.}{fig:life}
+
+Spark parsed quoted CSV fields with doubled quotes and checked validity before label conversion. We allowed empty titles, normalized the body and title separately, replaced URLs, HTML tags and escaped line breaks with spaces, expanded contracted negations and kept lowercase English letters and digits. A valid review needed a nonempty normalized body. We used the upper quartile plus 1.5 times the interquartile range to flag unusually long bodies for inspection.
+
+Within each split we grouped by a SHA-256 fingerprint of the normalized body. This rule detects repeated bodies even if the titles differ. We removed groups containing both labels. For consistent groups we kept the lexicographically first combined title and body to make the choice reproducible. We materialized test candidates in Parquet, measured their overlap with the retained training keys, excluded matching test keys with a left anti join and checked the intersection again after writing. This avoids moving observations between the original splits. Paraphrases and near duplicates can remain.
+
+\subsection{Features and classification}
+We split text on whitespace and removed common English stop words while retaining ``no,'' ``not,'' ``nor'' and ``never.'' HashingTF mapped token counts to 65,536 buckets, bounding the vector dimension at the cost of possible collisions. For a training set of size $N$, the weight of bucket $j$ in document $d$ was \cite{tfidf}
+\begin{equation}
+x_{dj}=\mathrm{tf}_{dj}\log\!\left(\frac{N+1}{\mathrm{df}_j+1}\right),
+\label{eq:tfidf}
+\end{equation}
+where $\mathrm{df}_j$ counts training documents containing the bucket. We set weights to zero below two documents. Equation~\eqref{eq:tfidf} produces nonnegative features because $\mathrm{df}_j\leq N$. The IDF estimator was fitted separately on each training subset.
+
+The majority rule chose the larger training class. Multinomial Naive Bayes (NB) combined prior probabilities with class-conditional term evidence using smoothing 1.0. We used fractional TF--IDF weights in place of raw counts. This is a practical approximation to a count model. Logistic Regression (LR) used a linear decision score, L2 regularization strength 0.05, standardization, tolerance $10^{-6}$ and at most 15 iterations. Its positive-class threshold was 0.5. We fixed the parameters for all sizes. Both classifiers are suited to sparse inputs; LR can learn different weights for correlated terms, whereas NB assumes conditional independence.
+
+\subsection{Evaluation and timing}
+We first tested the implementation using the first 10,000 training and 2,000 test records. These checks were for execution only; we did not tune on the test labels. For the main run, a deterministic hash of each training key and seed 461 selected nested 10\%, 40\% and 100\% subsets. We read 48 training and 12 test Parquet partitions, enabled adaptive query execution and cached features until both estimators had finished. Only aggregate data and a few original demonstration sentences reached the plotting and prediction interfaces.
+
+Accuracy is the fraction of correct classifications. For each class $c$, precision $P_c$ divides true positives by predictions of $c$, and recall $R_c$ divides them by the true support of $c$. We used zero for an undefined ratio. We averaged precision and recall across the two classes and calculated macro F1 as
+\begin{equation}
+F_{1,\mathrm{macro}}=\frac{1}{2}\sum_{c=0}^{1}\frac{2P_cR_c}{P_c+R_c}.
+\label{eq:f1}
+\end{equation}
+This gives equal weight to each class even when the majority rule never predicts one of them.
+
+We measured elapsed time around Spark actions. Feature preparation includes fitting IDF and materializing the training vectors. Estimator fitting excludes that shared cost. The majority count also materializes its input text. Scoring includes aggregation of prediction counts on cached test vectors. Each measurement is a single observation in a fixed run order.
+
+\section{Results}
+\subsection{Data quality}
+The two source files yielded exactly four million rows. We found 77 blank training titles and ten blank test titles. No source bodies or labels were missing, and no class index was invalid. Both splits had an approximate median body length of 356 characters. The longest training and test bodies were 1,010 and 1,009 characters, below the corresponding upper fences of 1,104.5 and 1,102. We excluded no review for length.
+
+\begin{table}[!htbp]\centering
+\caption{Sequential review accounting by source split}\label{tab:quality}
+\begin{tabular}{lrr}\toprule
+Stage & Train & Test\\\midrule
+Input & 3,600,000 & 400,000\\
+Empty after normalization & 13 & 0\\
+Extra copies & 5,644 & 89\\
+Conflicting groups & 41 & 1\\
+Shared bodies removed & 0 & 1,063\\\midrule
+Retained & 3,594,302 & 398,847\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:quality} shows exclusions in order. The final intersection contained zero normalized body keys. The training set contained 1,795,804 negative and 1,798,498 positive reviews. In a deterministic subset of 180,631 training reviews, ``not'' appeared 143,006 times in negative text and 70,077 times in positive text. The second most frequent token in each class was ``book.''
+
+\subsection{Held-out classification}
+Table~\ref{tab:results} reports the scores on 199,165 negative and 199,682 positive reviews. Accuracy is expressed as a percentage; the other scores are macro averages on a zero-to-one scale.
+
+\begin{table}[!htbp]\centering
+\caption{Performance on 398,847 retained test reviews}\label{tab:results}
+\begin{tabular}{lrrrr}\toprule
+Method & Accuracy (\%) & Precision & Recall & F1\\\midrule
+Majority & 50.06 & 0.2503 & 0.5000 & 0.3336\\
+NB & 82.72 & 0.8274 & 0.8273 & 0.8272\\
+LR & 90.08 & 0.9008 & 0.9008 & 0.9008\\\bottomrule
+\end{tabular}
+\end{table}
+
+The majority rule predicted positive for every review. NB made 68,903 errors and LR made 39,576. Figure~\ref{fig:errors} shows how the errors were distributed across the two classes.
+
+\plotfig{.97}{confusion}{Confusion matrices. Rows give the actual class and columns the predicted class.}{fig:errors}
+
+\subsection{Computation}
+The full application took 160.31 seconds after Spark session initialization, including all three sizes, model saving and example predictions. This interval excludes acquisition and HDFS upload. Preparation of the two clean splits took 55.98 seconds. At the largest size, training feature preparation took 40.43 seconds and test feature preparation took 3.45 seconds.
+
+\begin{table}[!htbp]\centering
+\caption{Measured stage durations in seconds on two workers}\label{tab:scale}
+\begin{tabular}{rrrr}\toprule
+Training rows & Features & NB fit & LR fit\\\midrule
+360,847 & 6.67 & 1.09 & 3.51\\
+1,437,928 & 16.37 & 0.71 & 3.48\\
+3,594,302 & 40.43 & 1.29 & 5.74\\\bottomrule
+\end{tabular}
+\end{table}
+
+All LR fits reached the iteration limit. At full size, the majority count took 1.708 seconds. The majority, NB and LR scoring actions took 0.151, 0.508 and 0.252 seconds, respectively. Figure~\ref{fig:cost} plots the stage durations from Table~\ref{tab:scale}.
+
+\plotfig{.8}{scaling}{Single-run elapsed times as training volume increases on fixed hardware.}{fig:cost}
+
+\section{Discussion}
+LR exceeded NB accuracy by 7.35 percentage points and met both classification targets. Its negative recall was 89.45\%. In practical terms, 21,006 negative reviews would have escaped a queue that considered only predicted negatives. Another 18,570 positive reviews would have entered that queue. The difference matters for staffing and for the risk of overlooking a complaint. A business would need to validate thresholds with its own data.
+
+TF--IDF preparation took about six times as long when the input grew by roughly a factor of ten. The two smaller fit times were similar for LR, and the second NB fit was faster than the first. Startup overhead, JVM warm-up and caching may affect short runs. A single observation cannot separate those effects. The results measure input-size scaling on this host and do not establish multi-host speedup. Repeated trials with controlled worker counts would be a useful extension.
+
+The model also struggles with mixed opinions. For the original example ``The price was great but the battery did not last,'' LR returned positive with a positive score of 0.651. A battery complaint could be missed even when the sentence contains recognizable negative terms. Unigrams lose word order, and our English normalization removes some language cues. Rating-derived labels, older reviews, absence of neutral comments and filtering of conflicting bodies further limit generalization.
+
+\subsection{Community use and safeguards}
+The private repository contains a checksum-aware downloader, a smoke test, a demonstration notebook, a command-line predictor and instructions for adapting the pipeline. A small shop could pilot a manually reviewed queue. Researchers could change the vocabulary or duplicate rule and compare the resulting errors. We have no evidence of external adoption. The code carries an MIT license; data rights remain separate. Review text may contain personal details. Public distribution would require a privacy review, and sensitive deployment would require stronger access controls than this laboratory system provides.
+
+\section{Conclusion}
+The strongest model in this experiment was Logistic Regression, with 90.08\% accuracy and 0.9008 macro F1. A separate check on saved data was essential: an earlier attempt retained overlapping reviews and was stopped before fitting. At full size, preparing vectors took more time than either classifier fit. A useful next experiment would validate complaint recall on recent reviews, including ambiguous and neutral cases, while measuring the effect of worker count across independent hosts.
+
+\section*{Acknowledgment}
+An AI coding assistant supported implementation, experiment execution and drafting. The group must review the work and confirm permitted use and individual contributions under the course policy before submission.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

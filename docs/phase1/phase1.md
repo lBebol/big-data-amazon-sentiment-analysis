@@ -1,6 +1,6 @@
 # Phase 1 • Idea, objectives and dataset
 
-**Scalable Sentiment Analysis of Amazon Product Reviews Using Hadoop and Apache Spark**  
+**Scalable Sentiment Analysis of Amazon Product Reviews Using Hadoop and Apache Spark**<br>
 CSCI461 — Introduction to Big Data | Fall 2026 | [University and group details pending]
 
 ## 1. Why review sentiment matters

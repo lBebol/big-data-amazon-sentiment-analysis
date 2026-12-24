@@ -1,6 +1,6 @@
 # Phase 2 • Planning, architecture and data lifecycle
 
-**Scalable Sentiment Analysis of Amazon Product Reviews Using Hadoop and Apache Spark**  
+**Scalable Sentiment Analysis of Amazon Product Reviews Using Hadoop and Apache Spark**<br>
 CSCI461 — Introduction to Big Data | Fall 2026 | [University and group details pending]
 
 ## 1. Proposed recovery plan
