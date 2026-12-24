@@ -16,4 +16,4 @@ No phase submission or individual contribution is assumed.
 
 ## Remaining group actions
 
-Replace member, ID, affiliation and contact placeholders privately. Confirm actual contributions, permitted AI use and calendar rules for missing phases. Review the AI-assisted drafts, import `overleaf.zip` into Overleaf with XeLaTeX, inspect the output and submit the approved materials. No instructor access, public release, university submission or upload to Overleaf has been made. See `docs/checklist.pdf`.
+Replace member, ID, affiliation and contact placeholders in a private submission copy only. Confirm actual contributions, permitted AI use and calendar rules for missing phases. Review the AI-assisted drafts, import `overleaf.zip` into Overleaf with XeLaTeX, inspect the output and submit the approved materials. No university submission or upload to Overleaf has been made. See `docs/checklist.pdf`.

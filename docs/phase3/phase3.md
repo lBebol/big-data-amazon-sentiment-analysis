@@ -124,7 +124,7 @@ Feature preparation grew by about 6.06 times for roughly ten times as many recor
 
 ## 6. Reuse, impact and limitations
 
-The private project provides an MIT-licensed codebase, input checksums, tests, an executed notebook, machine-readable results, prediction instructions and contribution guidance. A researcher could change the duplicate definition and compare the resulting supports. A retailer could manually check a sample of predicted complaints before prioritizing a queue. No deployment or outside adoption is claimed.
+The project provides an MIT-licensed codebase, input checksums, tests, an executed notebook, machine-readable results, prediction instructions and contribution guidance. A researcher could change the duplicate definition and compare the resulting supports. A retailer could manually check a sample of predicted complaints before prioritizing a queue. No deployment or outside adoption is claimed.
 
 The saved LR model assigned a positive score of 0.858 to “Excellent quality and easy to use. I love this product!” and 0.091 to “Stopped working after one day. Terrible waste of money.” It predicted positive (0.651) for “The price was great but the battery did not last.” The last example illustrates lost context in mixed reviews. Scores have not been calibrated.
 

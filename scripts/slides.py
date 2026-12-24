@@ -143,5 +143,5 @@ for i,(head,body) in enumerate([
     bar(x,2,3.81,3.8,pale)
     text(x+.22,2.35,3.4,.65,head,21,teal,True)
     text(x+.22,3.18,3.35,2.45,body,18)
-footer("Private course repository • MIT code • dataset terms separate • no external deployment claimed")
+footer("Course repository • MIT code • dataset terms separate • no external deployment claimed")
 p.save(base/"presentation/CSCI461.pptx")

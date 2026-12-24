@@ -73,7 +73,7 @@ Short measurements include scheduling overhead and JVM warm-up. One run per size
 No. That LR figure divides the test count by the elapsed scoring action on cached vectors. Input processing, model loading, network requests and service overhead would change throughput.
 
 **21. What can other people use?**<br>
-The private repository provides a downloader, smoke mode, shared preprocessing, prediction code, tests, documentation and an executed notebook. Access needs owner approval. There is no claim of public adoption.
+The repository provides a downloader, smoke mode, shared preprocessing, prediction code, tests, documentation and an executed notebook. There is no claim of public adoption.
 
 **22. What would you change for a real store?**<br>
 Collect recent approved examples, include neutral or mixed feedback, validate complaint recall and error costs, restrict access to raw text, monitor drift and let staff review difficult cases.

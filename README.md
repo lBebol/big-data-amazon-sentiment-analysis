@@ -1,6 +1,6 @@
 # Scalable Sentiment Analysis of Amazon Product Reviews Using Hadoop and Apache Spark
 
-CSCI461 — Introduction to Big Data · Fall 2026 · Private course project
+CSCI461 — Introduction to Big Data · Fall 2026 · Course project
 
 This repository tests how well two Spark MLlib models can flag negative Amazon reviews and measures the cost of training them at three data sizes. It includes a reusable pipeline, an [executed notebook](notebooks/amazon_sentiment_analysis.ipynb), [paper](paper/main.pdf), [three reports](docs/) and [rubric audit](docs/checklist.md). For a submission archive, extract `project.zip` first and use its root for all commands.
 
@@ -22,7 +22,7 @@ Negative is class 0. Rows show ground truth. The majority count includes reading
 
 Use Linux x86-64 with Docker Engine and Compose, Bash, curl, Python 3.11+ and Git. Run as a user with Docker access and a checkout writable by the image's UID 1000. The tested host has 30 GiB RAM, 8 physical cores / 16 threads and ample disk. Reserve approximately 20 GiB disk plus Docker image space and use a similar memory budget. No host PySpark installation is needed. The pinned Jupyter image supplies Python 3.11.6, Spark 3.5.0 and notebook dependencies listed in `requirements.txt`.
 
-With authorized GitHub access:
+Clone the repository:
 
 ```bash
 git clone https://github.com/lBebol/big-data-amazon-sentiment-analysis.git
@@ -117,7 +117,7 @@ python3 scripts/verify.py
 
 A small store could sample flagged reviews for human inspection. A researcher could test which duplicate or vocabulary rules change recall. These uses are proposals. LR missed 21,006 negatives here. Rating labels, old English reviews, excluded neutral scores, normalization, hash collisions and lost word order limit transfer. Measure false alarms and missed complaints on approved local examples. Avoid automated penalties and sharing raw text. The lab does not provide production-grade access controls or fault tolerance.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for branch, test and review practices. The [MIT license](LICENSE) applies to original code. Dataset terms are separate and differ between distributors. No raw review files, personal credentials, trained model directories or customer quotes are included in Git. The repository is private. An AI coding assistant supported implementation, execution and drafting; confirm permitted use, authors and contributions before submission.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for branch, test and review practices. The [MIT license](LICENSE) applies to original code. Dataset terms are separate and differ between distributors. No raw review files, personal credentials, trained model directories or customer quotes are included in Git. An AI coding assistant supported implementation, execution and drafting; confirm permitted use, authors and contributions before submission.
 
 ## Troubleshooting and document builds
 
