@@ -1,0 +1,5 @@
+# Runtime supplied by the pinned Docker image. Do not pip-install over Spark in the image.
+pyspark==3.5.0
+matplotlib==3.8.0
+nbformat==5.9.2
+nbconvert>=7,<8
