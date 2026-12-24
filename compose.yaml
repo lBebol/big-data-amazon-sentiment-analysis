@@ -1,0 +1,31 @@
+name: csci461-reviews
+x-node: &node
+  image: jupyter/pyspark-notebook@sha256:58377aaa152b741e244f201679f96d909a024ea337088cc276b0ee32ab3f076f
+  pull_policy: missing
+  networks: [course]
+  init: true
+  environment:
+    SPARK_LOCAL_IP_UNUSED: ""
+    OPENBLAS_NUM_THREADS: "1"
+    OMP_NUM_THREADS: "1"
+    PYSPARK_PYTHON: /opt/conda/bin/python
+services:
+  reviews-master:
+    <<: *node
+    command: ["/usr/local/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "reviews-master", "--port", "7077"]
+  reviews-worker:
+    <<: *node
+    depends_on: [reviews-master]
+    command: ["/usr/local/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "--cores", "5", "--memory", "6g", "--work-dir", "/tmp/reviews", "spark://reviews-master:7077"]
+  reviews-driver:
+    <<: *node
+    depends_on: [reviews-master]
+    working_dir: /project
+    volumes:
+      - ./:/project
+    ports: ["127.0.0.1:8891:8888"]
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--no-browser", "--ServerApp.root_dir=/project"]
+networks:
+  course:
+    external: true
+    name: ${HADOOP_NETWORK:-docker-hadoop-spark-jupyter_default}
